@@ -1,0 +1,24 @@
+# Cloud deployment requirements for DUA Guard.
+#
+# This is requirements.txt PLUS the optional local-LLM pieces, with a CPU-only
+# torch wheel (the default torch wheel is CUDA and far too large for free
+# cloud hardware). To deploy: upload this file renamed to requirements.txt,
+# alongside the app entry point, dua_guard/, data/ and results/.
+#
+# NOTE: Hugging Face removed the Streamlit SDK — the picker offers only
+# Gradio, Docker (PRO, $9/month) and Static. Streamlit Community Cloud gives
+# each app 1 GB of RAM, so FLAN-T5-base (~1 GB of weights) will almost
+# certainly fail to load there and the app falls back to the
+# evidence-grounded scorer (which is what the report evaluates). To let
+# visitors actually use the LLM for free, use the Gradio front end on
+# Hugging Face ZeroGPU. See DEPLOY.md.
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.30
+pandas>=1.5
+numpy>=1.24
+scikit-learn>=1.3
+transformers>=4.36
+sentencepiece>=0.1.99
+torch>=2.0

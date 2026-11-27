@@ -1,0 +1,49 @@
+setting,true_label,predicted_label,count
+A,Allowed,Allowed,9
+A,Allowed,Requires Approval,0
+A,Allowed,Prohibited,1
+A,Allowed,Insufficient Information / Requires Human Review,0
+A,Requires Approval,Allowed,6
+A,Requires Approval,Requires Approval,3
+A,Requires Approval,Prohibited,1
+A,Requires Approval,Insufficient Information / Requires Human Review,0
+A,Prohibited,Allowed,5
+A,Prohibited,Requires Approval,0
+A,Prohibited,Prohibited,5
+A,Prohibited,Insufficient Information / Requires Human Review,0
+A,Insufficient Information / Requires Human Review,Allowed,1
+A,Insufficient Information / Requires Human Review,Requires Approval,2
+A,Insufficient Information / Requires Human Review,Prohibited,0
+A,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,7
+B,Allowed,Allowed,10
+B,Allowed,Requires Approval,0
+B,Allowed,Prohibited,0
+B,Allowed,Insufficient Information / Requires Human Review,0
+B,Requires Approval,Allowed,8
+B,Requires Approval,Requires Approval,0
+B,Requires Approval,Prohibited,2
+B,Requires Approval,Insufficient Information / Requires Human Review,0
+B,Prohibited,Allowed,10
+B,Prohibited,Requires Approval,0
+B,Prohibited,Prohibited,0
+B,Prohibited,Insufficient Information / Requires Human Review,0
+B,Insufficient Information / Requires Human Review,Allowed,10
+B,Insufficient Information / Requires Human Review,Requires Approval,0
+B,Insufficient Information / Requires Human Review,Prohibited,0
+B,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,0
+C,Allowed,Allowed,0
+C,Allowed,Requires Approval,0
+C,Allowed,Prohibited,0
+C,Allowed,Insufficient Information / Requires Human Review,10
+C,Requires Approval,Allowed,0
+C,Requires Approval,Requires Approval,0
+C,Requires Approval,Prohibited,2
+C,Requires Approval,Insufficient Information / Requires Human Review,8
+C,Prohibited,Allowed,0
+C,Prohibited,Requires Approval,0
+C,Prohibited,Prohibited,0
+C,Prohibited,Insufficient Information / Requires Human Review,10
+C,Insufficient Information / Requires Human Review,Allowed,0
+C,Insufficient Information / Requires Human Review,Requires Approval,0
+C,Insufficient Information / Requires Human Review,Prohibited,0
+C,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,10

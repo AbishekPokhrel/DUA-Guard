@@ -1,0 +1,17 @@
+# Deployment requirements for the Gradio front end on Hugging Face ZeroGPU.
+#
+# Upload this file renamed to requirements.txt, alongside gradio_app.py
+# renamed to app.py, plus dua_guard/, data/ and results/. See DEPLOY.md.
+#
+# torch here is the standard PyPI wheel (CUDA build) so the model can use
+# the Space's shared GPU. The local project requirements.txt stays
+# unchanged: the fallback engine runs without any of the LLM pieces.
+
+gradio>=5.0
+spaces
+pandas>=1.5
+numpy>=1.24
+scikit-learn>=1.3
+transformers>=4.36
+sentencepiece>=0.1.99
+torch>=2.0
