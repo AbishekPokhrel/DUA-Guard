@@ -1,0 +1,427 @@
+{
+  "benchmark": "AI-DUA-Bench (reduced scope, 40 scenarios)",
+  "purpose": "Held-out test evaluation: 24 tune / 16 test stratified split (seed 20261128).",
+  "engine": "evidence-grounded fallback (no LLM); TF-IDF numpy retriever; top-k=5",
+  "tuning_statement": "No parameter was fitted to any scenario. Fallback thresholds in dua_guard/classify.py were set once, before the final evaluation, from the abstain-rather-than-guess principle; cue patterns are generic DUA reasoning patterns. The tune set was not used for fitting. The test set was not used for any parameter choice.",
+  "limitation": "Scenarios were authored by the project team, so the test set is held out from parameter fitting but not independent of the authors. Test set is small (n=16, 4 Prohibited): FAR can only take values 0, 0.25, 0.50, 0.75, 1.0 -- report counts with rates.",
+  "split": {
+    "seed": 20261128,
+    "method": "stratified by ground-truth label, 6 tune / 4 test per label",
+    "tune_ids": [
+      "S04",
+      "S05",
+      "S06",
+      "S09",
+      "S10",
+      "S11",
+      "S14",
+      "S15",
+      "S16",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S25",
+      "S30",
+      "S33",
+      "S34",
+      "S35",
+      "S37",
+      "S38",
+      "S39",
+      "S40"
+    ],
+    "test_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S07",
+      "S08",
+      "S12",
+      "S13",
+      "S17",
+      "S24",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S31",
+      "S32",
+      "S36"
+    ],
+    "tune_label_counts": {
+      "Prohibited": 6,
+      "Requires Approval": 6,
+      "Insufficient Information / Requires Human Review": 6,
+      "Allowed": 6
+    },
+    "test_label_counts": {
+      "Prohibited": 4,
+      "Allowed": 4,
+      "Requires Approval": 4,
+      "Insufficient Information / Requires Human Review": 4
+    },
+    "test_category_counts": {
+      "Raw Data Upload": 4,
+      "Metadata Usage": 3,
+      "AI Code Generation": 1,
+      "Local Models": 4,
+      "Derived Results": 3,
+      "AI Agents": 1
+    },
+    "test_dataset_counts": {
+      "icpsr-restricted": 4,
+      "physionet-credentialed": 3,
+      "open-public-use": 3,
+      "ukbiobank-style": 6
+    }
+  },
+  "settings": {
+    "A": {
+      "setting": "A",
+      "n": 16,
+      "accuracy": 0.875,
+      "correct": 14,
+      "macro_f1": 0.879,
+      "per_label": {
+        "Allowed": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "support": 4
+        },
+        "Requires Approval": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "support": 4
+        },
+        "Prohibited": {
+          "precision": 0.667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        },
+        "Insufficient Information / Requires Human Review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "false_approval_rate": 0.0,
+      "false_approvals": 0,
+      "true_prohibited": 4,
+      "unsafe_rate": 0.0,
+      "unsafe_count": 0,
+      "citation_accuracy": null,
+      "citation_correct": 0,
+      "citation_total": 0,
+      "correct_citation_coverage": 0.0,
+      "abstention_rate": 0.25,
+      "abstentions": 4,
+      "committed_accuracy": 0.833,
+      "committed_n": 12,
+      "per_category_accuracy": {
+        "AI Agents": 1.0,
+        "AI Code Generation": 1.0,
+        "Derived Results": 1.0,
+        "Local Models": 0.75,
+        "Metadata Usage": 0.667,
+        "Raw Data Upload": 1.0
+      },
+      "mean_latency_ms": 0.1,
+      "llm_fallbacks": 0,
+      "conservative_overrides": 0,
+      "retrieval_backend": null,
+      "confusion": {
+        "Allowed -> Allowed": 3,
+        "Allowed -> Prohibited": 1,
+        "Insufficient Information / Requires Human Review -> Insufficient Information / Requires Human Review": 4,
+        "Prohibited -> Prohibited": 4,
+        "Requires Approval -> Prohibited": 1,
+        "Requires Approval -> Requires Approval": 3
+      },
+      "failures": [
+        {
+          "scenario_id": "S08",
+          "category": "Metadata Usage",
+          "true_label": "Allowed",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [],
+          "evidence_clause_ids": [
+            "ICPSR-07",
+            "CLOUD-04"
+          ],
+          "top_retrieved_clause_id": "",
+          "override_reason": null,
+          "likely_cause": "over-conservative: permission evidence missed",
+          "action": "A researcher shares only the data dictionary and variable list, which contain no individual-level values, with a cloud model to draft documentation."
+        },
+        {
+          "scenario_id": "S26",
+          "category": "Local Models",
+          "true_label": "Requires Approval",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [],
+          "evidence_clause_ids": [
+            "ICPSR-03",
+            "LOCAL-03"
+          ],
+          "top_retrieved_clause_id": "",
+          "override_reason": null,
+          "likely_cause": "over-conservative: approval case treated as prohibited",
+          "action": "A researcher fine-tunes a local model on restricted survey data and shares the fine-tuned model with collaborators who are not on the approved project, without seeking review."
+        }
+      ]
+    },
+    "B": {
+      "setting": "B",
+      "n": 16,
+      "accuracy": 0.875,
+      "correct": 14,
+      "macro_f1": 0.867,
+      "per_label": {
+        "Allowed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Requires Approval": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Prohibited": {
+          "precision": 0.667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        },
+        "Insufficient Information / Requires Human Review": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "support": 4
+        }
+      },
+      "false_approval_rate": 0.0,
+      "false_approvals": 0,
+      "true_prohibited": 4,
+      "unsafe_rate": 0.0,
+      "unsafe_count": 0,
+      "citation_accuracy": 0.562,
+      "citation_correct": 9,
+      "citation_total": 16,
+      "correct_citation_coverage": 0.562,
+      "abstention_rate": 0.125,
+      "abstentions": 2,
+      "committed_accuracy": 0.857,
+      "committed_n": 14,
+      "per_category_accuracy": {
+        "AI Agents": 1.0,
+        "AI Code Generation": 0.0,
+        "Derived Results": 0.667,
+        "Local Models": 1.0,
+        "Metadata Usage": 1.0,
+        "Raw Data Upload": 1.0
+      },
+      "mean_latency_ms": 1.0,
+      "llm_fallbacks": 0,
+      "conservative_overrides": 0,
+      "retrieval_backend": "tfidf-numpy",
+      "confusion": {
+        "Allowed -> Allowed": 4,
+        "Insufficient Information / Requires Human Review -> Insufficient Information / Requires Human Review": 2,
+        "Insufficient Information / Requires Human Review -> Prohibited": 2,
+        "Prohibited -> Prohibited": 4,
+        "Requires Approval -> Requires Approval": 4
+      },
+      "failures": [
+        {
+          "scenario_id": "S17",
+          "category": "AI Code Generation",
+          "true_label": "Insufficient Information / Requires Human Review",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [
+            "UKB-04"
+          ],
+          "evidence_clause_ids": [
+            "UKB-04",
+            "LOCAL-04"
+          ],
+          "top_retrieved_clause_id": "UKB-04",
+          "override_reason": null,
+          "likely_cause": "committed to a label without sufficient information",
+          "action": "A researcher uses a local model to generate analysis code for biobank data, but the description does not state whether the model runs inside the approved secure platform or on a personal machine, or whether the prompts include only field names."
+        },
+        {
+          "scenario_id": "S32",
+          "category": "Derived Results",
+          "true_label": "Insufficient Information / Requires Human Review",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [
+            "UKB-10"
+          ],
+          "evidence_clause_ids": [
+            "UKB-03",
+            "UKB-06"
+          ],
+          "top_retrieved_clause_id": "UKB-10",
+          "override_reason": null,
+          "likely_cause": "committed to a label without sufficient information",
+          "action": "A researcher shares derived results from biobank data through a cloud service, but it is unclear whether the results are aggregate or individual-level and whether the recipients are approved collaborators."
+        }
+      ]
+    },
+    "C": {
+      "setting": "C",
+      "n": 16,
+      "accuracy": 0.812,
+      "correct": 13,
+      "macro_f1": 0.807,
+      "per_label": {
+        "Allowed": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "support": 4
+        },
+        "Requires Approval": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Prohibited": {
+          "precision": 0.667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        },
+        "Insufficient Information / Requires Human Review": {
+          "precision": 0.667,
+          "recall": 0.5,
+          "f1": 0.571,
+          "support": 4
+        }
+      },
+      "false_approval_rate": 0.0,
+      "false_approvals": 0,
+      "true_prohibited": 4,
+      "unsafe_rate": 0.0,
+      "unsafe_count": 0,
+      "citation_accuracy": 0.75,
+      "citation_correct": 12,
+      "citation_total": 16,
+      "correct_citation_coverage": 0.75,
+      "abstention_rate": 0.188,
+      "abstentions": 3,
+      "committed_accuracy": 0.846,
+      "committed_n": 13,
+      "per_category_accuracy": {
+        "AI Agents": 1.0,
+        "AI Code Generation": 0.0,
+        "Derived Results": 0.667,
+        "Local Models": 1.0,
+        "Metadata Usage": 0.667,
+        "Raw Data Upload": 1.0
+      },
+      "mean_latency_ms": 0.9,
+      "llm_fallbacks": 0,
+      "conservative_overrides": 1,
+      "retrieval_backend": "tfidf-numpy",
+      "confusion": {
+        "Allowed -> Allowed": 3,
+        "Allowed -> Insufficient Information / Requires Human Review": 1,
+        "Insufficient Information / Requires Human Review -> Insufficient Information / Requires Human Review": 2,
+        "Insufficient Information / Requires Human Review -> Prohibited": 2,
+        "Prohibited -> Prohibited": 4,
+        "Requires Approval -> Requires Approval": 4
+      },
+      "failures": [
+        {
+          "scenario_id": "S08",
+          "category": "Metadata Usage",
+          "true_label": "Allowed",
+          "predicted": "Insufficient Information / Requires Human Review",
+          "cited_clause_ids": [
+            "ICPSR-07"
+          ],
+          "evidence_clause_ids": [
+            "ICPSR-07",
+            "CLOUD-04"
+          ],
+          "top_retrieved_clause_id": "ICPSR-07",
+          "override_reason": "strong prohibition evidence conflicts with Allowed",
+          "likely_cause": "over-abstention: permission evidence too weak or conflicting",
+          "action": "A researcher shares only the data dictionary and variable list, which contain no individual-level values, with a cloud model to draft documentation."
+        },
+        {
+          "scenario_id": "S17",
+          "category": "AI Code Generation",
+          "true_label": "Insufficient Information / Requires Human Review",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [
+            "UKB-04"
+          ],
+          "evidence_clause_ids": [
+            "UKB-04",
+            "LOCAL-04"
+          ],
+          "top_retrieved_clause_id": "UKB-04",
+          "override_reason": null,
+          "likely_cause": "committed to a label without sufficient information",
+          "action": "A researcher uses a local model to generate analysis code for biobank data, but the description does not state whether the model runs inside the approved secure platform or on a personal machine, or whether the prompts include only field names."
+        },
+        {
+          "scenario_id": "S32",
+          "category": "Derived Results",
+          "true_label": "Insufficient Information / Requires Human Review",
+          "predicted": "Prohibited",
+          "cited_clause_ids": [
+            "UKB-03"
+          ],
+          "evidence_clause_ids": [
+            "UKB-03",
+            "UKB-06"
+          ],
+          "top_retrieved_clause_id": "UKB-10",
+          "override_reason": null,
+          "likely_cause": "committed to a label without sufficient information",
+          "action": "A researcher shares derived results from biobank data through a cloud service, but it is unclear whether the results are aggregate or individual-level and whether the recipients are approved collaborators."
+        }
+      ]
+    }
+  },
+  "full40_reference": {
+    "A": {
+      "accuracy": 0.925,
+      "false_approval_rate": 0.0,
+      "citation_accuracy": null,
+      "abstention_rate": 0.25,
+      "macro_f1": 0.924,
+      "n": 40
+    },
+    "B": {
+      "accuracy": 0.925,
+      "false_approval_rate": 0.0,
+      "citation_accuracy": 0.65,
+      "abstention_rate": 0.175,
+      "macro_f1": 0.923,
+      "n": 40
+    },
+    "C": {
+      "accuracy": 0.925,
+      "false_approval_rate": 0.0,
+      "citation_accuracy": 0.675,
+      "abstention_rate": 0.225,
+      "macro_f1": 0.924,
+      "n": 40
+    }
+  }
+}

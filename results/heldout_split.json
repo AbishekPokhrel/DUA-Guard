@@ -1,0 +1,74 @@
+{
+  "seed": 20261128,
+  "method": "stratified by ground-truth label, 6 tune / 4 test per label",
+  "tune_ids": [
+    "S04",
+    "S05",
+    "S06",
+    "S09",
+    "S10",
+    "S11",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S25",
+    "S30",
+    "S33",
+    "S34",
+    "S35",
+    "S37",
+    "S38",
+    "S39",
+    "S40"
+  ],
+  "test_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S17",
+    "S24",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S31",
+    "S32",
+    "S36"
+  ],
+  "tune_label_counts": {
+    "Prohibited": 6,
+    "Requires Approval": 6,
+    "Insufficient Information / Requires Human Review": 6,
+    "Allowed": 6
+  },
+  "test_label_counts": {
+    "Prohibited": 4,
+    "Allowed": 4,
+    "Requires Approval": 4,
+    "Insufficient Information / Requires Human Review": 4
+  },
+  "test_category_counts": {
+    "Raw Data Upload": 4,
+    "Metadata Usage": 3,
+    "AI Code Generation": 1,
+    "Local Models": 4,
+    "Derived Results": 3,
+    "AI Agents": 1
+  },
+  "test_dataset_counts": {
+    "icpsr-restricted": 4,
+    "physionet-credentialed": 3,
+    "open-public-use": 3,
+    "ukbiobank-style": 6
+  }
+}

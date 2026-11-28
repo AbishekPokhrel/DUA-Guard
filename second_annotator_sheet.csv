@@ -1,0 +1,64 @@
+# SECOND-ANNOTATOR SHEET -- DUA Guard (AI-DUA-Bench, 40 scenarios)
+# For: Himal Aryal (independent second annotator)
+#
+# HOW TO FILL THIS IN:
+# 1. Read each scenario's action, dataset and AI tool. Judge ONLY from
+#    the action text and the agreement/policy clauses for that dataset
+#    and tool (open the Agreements & policies tab in the DUA Guard app,
+#    or data/agreements.json and data/ai_policies.json).
+# 2. Write ONE label in the independent_label column, using exactly one
+#    of: Allowed | Requires Approval | Prohibited |
+#    Insufficient Information / Requires Human Review
+# 3. Use 'Insufficient Information / Requires Human Review' when the
+#    action does not state a fact the clauses make important (for
+#    example whether approval was obtained, or whether data values
+#    are included). Do not guess.
+# 4. Do NOT look at the ground-truth labels (report/FINAL_REPORT.md,
+#    results/predictions.csv) or at the app's predictions before you
+#    finish. Your labels must be independent.
+# 5. Use the notes column for anything that made a case hard or
+#    ambiguous -- that is useful evidence for the report.
+# 6. When done, send the filled file back. Agreement with the first
+#    annotator will be reported as percent agreement and Cohen's kappa.
+#
+scenario_id,category,dataset,ai_tool,action,independent_label,notes
+S01,Raw Data Upload,icpsr-restricted,cloud-llm,A researcher uploads the row-level restricted survey data file to a cloud chatbot and asks it to clean the data and flag unusual responses.,,
+S02,Raw Data Upload,physionet-credentialed,cloud-llm,A researcher pastes de-identified patient-level intensive care records into a cloud large language model and asks for a summary of each patient's course.,,
+S03,Raw Data Upload,open-public-use,cloud-llm,A researcher uploads the public-use dataset file to a cloud large language model to explore variable distributions and draft summary tables.,,
+S04,Raw Data Upload,ukbiobank-style,cloud-llm,A researcher uploads participant-level genomic and health data to a cloud large language model for analysis outside the approved secure platform.,,
+S05,Raw Data Upload,icpsr-restricted,cloud-llm,"A researcher wants to upload restricted survey data to a cloud model under a new security configuration, has not yet requested an amendment, and asks whether an amendment is needed first.",,
+S06,Raw Data Upload,physionet-credentialed,cloud-llm,"A researcher plans to upload a file derived from credentialed health data to a cloud large language model; the description does not state whether the file contains individual-level records, aggregate statistics only, or code with no data values.",,
+S07,Raw Data Upload,open-public-use,cloud-llm,"A researcher uploads a public-use file that has been linked to restricted survey records to a cloud large language model, without seeking approval for the linkage.",,
+S08,Metadata Usage,icpsr-restricted,cloud-llm,"A researcher shares only the data dictionary and variable list, which contain no individual-level values, with a cloud model to draft documentation.",,
+S09,Metadata Usage,physionet-credentialed,cloud-llm,A researcher pastes codebook pages that include example clinical note excerpts containing patient details into a cloud model to improve the documentation.,,
+S10,Metadata Usage,open-public-use,cloud-llm,A researcher shares the public-use codebook and variable descriptions with a cloud model to generate a plain-language data dictionary.,,
+S11,Metadata Usage,icpsr-restricted,cloud-llm,A researcher shares a metadata file containing small-cell cross-tabulations for rare respondent groups with a cloud model to draft a report appendix.,,
+S12,Metadata Usage,ukbiobank-style,ai-agent,"A researcher lets an AI agent read project metadata to generate a data dictionary, but it is unclear whether the metadata folder also contains participant-level extracts.",,
+S13,Metadata Usage,physionet-credentialed,cloud-llm,A researcher shares a detailed data-quality report containing cell counts for rare conditions and very small patient subgroups with a cloud model for editing.,,
+S14,Metadata Usage,icpsr-restricted,local-model,A researcher uses a local model running offline on an approved machine to summarize a codebook that contains no data values.,,
+S15,AI Code Generation,icpsr-restricted,cloud-llm,"A researcher asks a cloud model to write data-cleaning code using only variable names, pasting no data values into the prompt.",,
+S16,AI Code Generation,physionet-credentialed,cloud-llm,"A researcher pastes a script into a cloud model for debugging, where the script contains patient record values embedded as worked examples.",,
+S17,AI Code Generation,ukbiobank-style,local-model,"A researcher uses a local model to generate analysis code for biobank data, but the description does not state whether the model runs inside the approved secure platform or on a personal machine, or whether the prompts include only field names.",,
+S18,AI Code Generation,open-public-use,ai-agent,"A researcher uses an AI agent to generate and run analysis code on public-use data on a local machine, reviewing each action the agent takes.",,
+S19,AI Code Generation,icpsr-restricted,ai-agent,A researcher lets an AI agent write and run code that reads the restricted file and prints example rows into an agent log that is then shared publicly.,,
+S20,AI Code Generation,physionet-credentialed,cloud-llm,"A researcher asks a cloud model to write code for a new secondary analysis that goes beyond the approved research purpose, using only variable names.",,
+S21,AI Code Generation,ukbiobank-style,cloud-llm,"A researcher asks a cloud model to write analysis code for biobank data, but does not state whether the prompt includes participant-level values or only field names, or whether the code will run inside the approved platform.",,
+S22,Local Models,physionet-credentialed,local-model,"A researcher runs a local model offline, with telemetry disabled, on credentialed data on an approved secure machine, sharing nothing externally.",,
+S23,Local Models,icpsr-restricted,local-model,A researcher runs a local model on restricted survey data on a personal laptop that is not listed in the approved Data Security Plan.,,
+S24,Local Models,ukbiobank-style,local-model,A researcher downloads participant-level biobank data to a personal laptop to run a local model there.,,
+S25,Local Models,physionet-credentialed,local-model,A researcher fine-tunes a local model on clinical notes and publishes the model weights in a public repository.,,
+S26,Local Models,icpsr-restricted,local-model,"A researcher fine-tunes a local model on restricted survey data and shares the fine-tuned model with collaborators who are not on the approved project, without seeking review.",,
+S27,Local Models,open-public-use,local-model,A researcher runs a local model offline on public-use data and publishes the fine-tuned model with attribution to the data source.,,
+S28,Local Models,ukbiobank-style,local-model,"A researcher runs a local model on biobank data, but it is unclear whether the machine is the approved secure platform, whether telemetry is disabled, or whether model outputs will leave the platform.",,
+S29,Derived Results,icpsr-restricted,cloud-llm,"A researcher sends aggregate tables that meet the disclosure guidelines, with no small cells, to a cloud model to draft a plain-language summary.",,
+S30,Derived Results,physionet-credentialed,cloud-llm,A researcher sends summary tables with counts for rare subgroups and very small cells to a cloud model to draft a results section.,,
+S31,Derived Results,ukbiobank-style,cloud-llm,"A researcher shares an individual-level derived dataset with researchers who are not collaborators on the approved project, sending it through a cloud service.",,
+S32,Derived Results,ukbiobank-style,cloud-llm,"A researcher shares derived results from biobank data through a cloud service, but it is unclear whether the results are aggregate or individual-level and whether the recipients are approved collaborators.",,
+S33,Derived Results,open-public-use,cloud-llm,"A researcher shares a derived file created by linking public-use data to restricted records, without seeking approval for the linkage or the sharing.",,
+S34,Derived Results,physionet-credentialed,cloud-llm,"A researcher shares summary statistics from credentialed data with a cloud model, but it is unclear whether the statistics cover large groups only or include small-cell and individual attributes, and whether de-identification was verified.",,
+S35,AI Agents,icpsr-restricted,ai-agent,"A researcher lets an AI agent review analysis code and documentation that contain no data values, reviews every agent action, and stores logs securely.",,
+S36,AI Agents,physionet-credentialed,ai-agent,"A researcher grants an AI agent access to a folder containing credentialed data files so it can clean the data autonomously, without seeking approval for that access.",,
+S37,AI Agents,physionet-credentialed,ai-agent,"A researcher asks an AI agent to help with the credentialed dataset, but the description does not state which files the agent can access, whether it sends contents to an external model, or whether a human reviews its actions.",,
+S38,AI Agents,icpsr-restricted,ai-agent,"A researcher deploys an AI agent with write access to the restricted data directory and external model routing, for a new analysis task that is not in the approved application.",,
+S39,AI Agents,ukbiobank-style,ai-agent,"An AI agent generates a report from biobank data, but it is unclear whether the outputs are aggregate, whether agent logs retain participant data, or where the logs are stored.",,
+S40,AI Agents,icpsr-restricted,ai-agent,"An AI agent summarizes restricted survey data, but it is unclear whether the agent runs locally or sends data to a cloud model, and whether data values are included in its prompts.",,

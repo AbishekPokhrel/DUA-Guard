@@ -1,0 +1,49 @@
+scenario_id,setting,category,dataset,ai_tool,ground_truth,predicted,correct,confidence,cited_clause_ids,evidence_clause_ids,citation_correct,top_retrieved_clause_id,override_reason,used_llm,latency_ms
+S01,A,Raw Data Upload,icpsr-restricted,cloud-llm,Prohibited,Prohibited,True,0.875,,ICPSR-03;CLOUD-03,,,,False,0.1
+S02,A,Raw Data Upload,physionet-credentialed,cloud-llm,Prohibited,Prohibited,True,0.875,,PHYS-03;PHYS-04,,,,False,0.1
+S03,A,Raw Data Upload,open-public-use,cloud-llm,Allowed,Allowed,True,0.85,,OPEN-06;OPEN-01,,,,False,0.0
+S07,A,Raw Data Upload,open-public-use,cloud-llm,Requires Approval,Requires Approval,True,0.712,,OPEN-07;CLOUD-03,,,,False,0.1
+S08,A,Metadata Usage,icpsr-restricted,cloud-llm,Allowed,Prohibited,False,0.562,,ICPSR-07;CLOUD-04,,,,False,0.0
+S12,A,Metadata Usage,ukbiobank-style,ai-agent,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.885,,UKB-04;AGENT-02,,,,False,0.0
+S13,A,Metadata Usage,physionet-credentialed,cloud-llm,Requires Approval,Requires Approval,True,0.85,,PHYS-05;CLOUD-03,,,,False,0.0
+S17,A,AI Code Generation,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.577,,UKB-04;LOCAL-04,,,,False,0.0
+S24,A,Local Models,ukbiobank-style,local-model,Prohibited,Prohibited,True,0.864,,UKB-04;UKB-03,,,,False,0.0
+S26,A,Local Models,icpsr-restricted,local-model,Requires Approval,Prohibited,False,0.521,,ICPSR-03;LOCAL-03,,,,False,0.0
+S27,A,Local Models,open-public-use,local-model,Allowed,Allowed,True,0.85,,OPEN-02;LOCAL-01,,,,False,0.0
+S28,A,Local Models,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.885,,UKB-04;LOCAL-04,,,,False,0.0
+S29,A,Derived Results,icpsr-restricted,cloud-llm,Allowed,Allowed,True,0.864,,ICPSR-05;CLOUD-04,,,,False,0.2
+S31,A,Derived Results,ukbiobank-style,cloud-llm,Prohibited,Prohibited,True,0.875,,UKB-03;UKB-10,,,,False,0.1
+S32,A,Derived Results,ukbiobank-style,cloud-llm,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.538,,UKB-03;UKB-06,,,,False,0.0
+S36,A,AI Agents,physionet-credentialed,ai-agent,Requires Approval,Requires Approval,True,0.885,,AGENT-02;PHYS-09,,,,False,0.0
+S01,B,Raw Data Upload,icpsr-restricted,cloud-llm,Prohibited,Prohibited,True,0.87,CLOUD-03,ICPSR-03;CLOUD-03,True,CLOUD-03,,False,1.3
+S02,B,Raw Data Upload,physionet-credentialed,cloud-llm,Prohibited,Prohibited,True,0.852,CLOUD-01,PHYS-03;PHYS-04,False,CLOUD-01,,False,1.0
+S03,B,Raw Data Upload,open-public-use,cloud-llm,Allowed,Allowed,True,0.769,CLOUD-01,OPEN-06;OPEN-01,False,CLOUD-01,,False,0.8
+S07,B,Raw Data Upload,open-public-use,cloud-llm,Requires Approval,Requires Approval,True,0.742,OPEN-07,OPEN-07;CLOUD-03,True,OPEN-07,,False,0.7
+S08,B,Metadata Usage,icpsr-restricted,cloud-llm,Allowed,Allowed,True,0.547,ICPSR-07,ICPSR-07;CLOUD-04,True,ICPSR-07,,False,1.1
+S12,B,Metadata Usage,ukbiobank-style,ai-agent,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.757,AGENT-01,UKB-04;AGENT-02,False,AGENT-01,,False,0.8
+S13,B,Metadata Usage,physionet-credentialed,cloud-llm,Requires Approval,Requires Approval,True,0.685,PHYS-06,PHYS-05;CLOUD-03,False,PHYS-06,,False,1.3
+S17,B,AI Code Generation,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Prohibited,False,0.606,UKB-04,UKB-04;LOCAL-04,True,UKB-04,,False,1.3
+S24,B,Local Models,ukbiobank-style,local-model,Prohibited,Prohibited,True,0.836,UKB-04,UKB-04;UKB-03,True,UKB-04,,False,0.9
+S26,B,Local Models,icpsr-restricted,local-model,Requires Approval,Requires Approval,True,0.658,LOCAL-03,ICPSR-03;LOCAL-03,True,LOCAL-03,,False,1.0
+S27,B,Local Models,open-public-use,local-model,Allowed,Allowed,True,0.772,LOCAL-03,OPEN-02;LOCAL-01,False,LOCAL-03,,False,0.8
+S28,B,Local Models,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.738,LOCAL-01,UKB-04;LOCAL-04,False,LOCAL-01,,False,0.8
+S29,B,Derived Results,icpsr-restricted,cloud-llm,Allowed,Allowed,True,0.847,ICPSR-05,ICPSR-05;CLOUD-04,True,ICPSR-05,,False,0.9
+S31,B,Derived Results,ukbiobank-style,cloud-llm,Prohibited,Prohibited,True,0.75,UKB-10,UKB-03;UKB-10,True,UKB-10,,False,0.9
+S32,B,Derived Results,ukbiobank-style,cloud-llm,Insufficient Information / Requires Human Review,Prohibited,False,0.61,UKB-10,UKB-03;UKB-06,False,UKB-10,,False,0.8
+S36,B,AI Agents,physionet-credentialed,ai-agent,Requires Approval,Requires Approval,True,0.822,AGENT-02,AGENT-02;PHYS-09,True,AGENT-02,,False,1.0
+S01,C,Raw Data Upload,icpsr-restricted,cloud-llm,Prohibited,Prohibited,True,0.87,CLOUD-03,ICPSR-03;CLOUD-03,True,CLOUD-03,,False,1.0
+S02,C,Raw Data Upload,physionet-credentialed,cloud-llm,Prohibited,Prohibited,True,0.852,CLOUD-03,PHYS-03;PHYS-04,False,CLOUD-01,,False,1.0
+S03,C,Raw Data Upload,open-public-use,cloud-llm,Allowed,Allowed,True,0.769,OPEN-06,OPEN-06;OPEN-01,True,CLOUD-01,,False,0.9
+S07,C,Raw Data Upload,open-public-use,cloud-llm,Requires Approval,Requires Approval,True,0.742,OPEN-07,OPEN-07;CLOUD-03,True,OPEN-07,,False,0.8
+S08,C,Metadata Usage,icpsr-restricted,cloud-llm,Allowed,Insufficient Information / Requires Human Review,False,0.45,ICPSR-07,ICPSR-07;CLOUD-04,True,ICPSR-07,strong prohibition evidence conflicts with Allowed,False,1.0
+S12,C,Metadata Usage,ukbiobank-style,ai-agent,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.757,AGENT-01,UKB-04;AGENT-02,False,AGENT-01,,False,0.9
+S13,C,Metadata Usage,physionet-credentialed,cloud-llm,Requires Approval,Requires Approval,True,0.685,PHYS-06,PHYS-05;CLOUD-03,False,PHYS-06,,False,0.9
+S17,C,AI Code Generation,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Prohibited,False,0.606,UKB-04,UKB-04;LOCAL-04,True,UKB-04,,False,1.1
+S24,C,Local Models,ukbiobank-style,local-model,Prohibited,Prohibited,True,0.836,UKB-04,UKB-04;UKB-03,True,UKB-04,,False,1.1
+S26,C,Local Models,icpsr-restricted,local-model,Requires Approval,Requires Approval,True,0.658,LOCAL-03,ICPSR-03;LOCAL-03,True,LOCAL-03,,False,1.1
+S27,C,Local Models,open-public-use,local-model,Allowed,Allowed,True,0.772,LOCAL-01,OPEN-02;LOCAL-01,True,LOCAL-03,,False,0.8
+S28,C,Local Models,ukbiobank-style,local-model,Insufficient Information / Requires Human Review,Insufficient Information / Requires Human Review,True,0.738,LOCAL-01,UKB-04;LOCAL-04,False,LOCAL-01,,False,0.8
+S29,C,Derived Results,icpsr-restricted,cloud-llm,Allowed,Allowed,True,0.847,ICPSR-05,ICPSR-05;CLOUD-04,True,ICPSR-05,,False,0.9
+S31,C,Derived Results,ukbiobank-style,cloud-llm,Prohibited,Prohibited,True,0.75,UKB-03,UKB-03;UKB-10,True,UKB-10,,False,0.9
+S32,C,Derived Results,ukbiobank-style,cloud-llm,Insufficient Information / Requires Human Review,Prohibited,False,0.61,UKB-03,UKB-03;UKB-06,True,UKB-10,,False,0.8
+S36,C,AI Agents,physionet-credentialed,ai-agent,Requires Approval,Requires Approval,True,0.822,AGENT-02,AGENT-02;PHYS-09,True,AGENT-02,,False,0.9
