@@ -20,9 +20,8 @@ construction, evaluation, and report/demo preparation.
 
 ## Live demo
 
-- **Deployed application:** https://huggingface.co/spaces/AbishekPokhrel/dua-guard — Gradio, free ZeroGPU, public. No sign-in needed; the free local LLM can be enabled from the app.
-- **GitHub repository:** https://github.com/AbishekPokhrel/DUA-Guard — full source code, benchmark, evaluation, report, and slides.
-- **Local run:** `streamlit run app.py` (see Quickstart below).
+- **Deployed application (primary):** https://gcbcwrgyrzd9sgbqieexyg.streamlit.app/ — Streamlit Cloud, public, no sign-in needed. Runs the fallback engine (Streamlit's free tier has no GPU, so the local LLM cannot load there).
+- **Deployed application (with the LLM):** https://huggingface.co/spaces/AbishekPokhrel/dua-guard — Gradio, free ZeroGPU, public. No sign-in needed; the free local LLM can be enabled from the app.
 
 ## The problem
 
